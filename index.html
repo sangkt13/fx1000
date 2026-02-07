@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FX-1000 Scientific Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-gray-900 border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-cyan-400 text-2xl"></i>
+                            <span class="font-bold text-xl tracking-wider">FX-1000 PRO</span>
+                        </div>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#" class="bg-gray-800 text-white px-3 py-2 rounded-md text-sm font-medium">Máy Tính</a>
+                            <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Lịch Sử</a>
+                            <a href="#" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Cài Đặt</a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-900 text-cyan-200 border border-cyan-700">v2.0 SCIENTIFIC</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 w-full max-w-6xl">
+            
+            <!-- Calculator Section -->
+            <div class="lg:col-span-7 flex justify-center">
+                <div class="glass-panel p-6 rounded-2xl w-full max-w-md">
+                    <!-- Brand & Solar Panel look -->
+                    <div class="flex justify-between items-center mb-4 opacity-70">
+                        <span class="text-xs font-bold tracking-widest text-gray-400">FX-1000 SUPER</span>
+                        <div class="flex gap-1">
+                            <div class="w-8 h-4 bg-amber-900 rounded border border-amber-800"></div>
+                            <div class="w-8 h-4 bg-amber-900 rounded border border-amber-800"></div>
+                            <div class="w-8 h-4 bg-amber-900 rounded border border-amber-800"></div>
+                        </div>
+                    </div>
+
+                    <!-- Display -->
+                    <div class="lcd-screen rounded-lg p-4 mb-6 h-32 flex flex-col justify-between overflow-hidden relative">
+                        <div id="history-display" class="text-right text-sm opacity-60 h-6 overflow-hidden"></div>
+                        <div id="current-display" class="text-right text-4xl font-bold tracking-wider truncate">0</div>
+                        <div class="absolute top-1 left-2 text-[10px] font-bold opacity-50">DEG</div>
+                    </div>
+
+                    <!-- Keypad Grid -->
+                    <div class="grid grid-cols-5 gap-3">
+                        <!-- Scientific Row 1 -->
+                        <button onclick="handleFunc('sin')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">sin</button>
+                        <button onclick="handleFunc('cos')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">cos</button>
+                        <button onclick="handleFunc('tan')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">tan</button>
+                        <button onclick="handleAction('PI')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">π</button>
+                        <button onclick="handleAction('AC')" class="calc-btn bg-red-600 hover:bg-red-500 text-sm font-bold py-3 rounded text-white shadow-lg">AC</button>
+
+                        <!-- Scientific Row 2 -->
+                        <button onclick="handleFunc('log')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">log</button>
+                        <button onclick="handleFunc('ln')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">ln</button>
+                        <button onclick="handleAction('(')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">(</button>
+                        <button onclick="handleAction(')')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">)</button>
+                        <button onclick="handleAction('DEL')" class="calc-btn bg-orange-600 hover:bg-orange-500 text-sm font-bold py-3 rounded text-white shadow-lg">DEL</button>
+
+                        <!-- Scientific Row 3 -->
+                        <button onclick="handleAction('sqrt')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">√</button>
+                        <button onclick="handleAction('pow')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">x^y</button>
+                        <button onclick="handleNumber('7')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">7</button>
+                        <button onclick="handleNumber('8')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">8</button>
+                        <button onclick="handleNumber('9')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">9</button>
+
+                        <!-- Standard Row 1 -->
+                        <button onclick="handleAction('e')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">e</button>
+                        <button onclick="handleAction('/')" class="calc-btn bg-cyan-700 hover:bg-cyan-600 text-xl font-bold py-3 rounded text-white shadow-lg">÷</button>
+                        <button onclick="handleNumber('4')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">4</button>
+                        <button onclick="handleNumber('5')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">5</button>
+                        <button onclick="handleNumber('6')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">6</button>
+
+                        <!-- Standard Row 2 -->
+                        <button onclick="handleAction('fact')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">x!</button>
+                        <button onclick="handleAction('*')" class="calc-btn bg-cyan-700 hover:bg-cyan-600 text-xl font-bold py-3 rounded text-white shadow-lg">×</button>
+                        <button onclick="handleNumber('1')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">1</button>
+                        <button onclick="handleNumber('2')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">2</button>
+                        <button onclick="handleNumber('3')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">3</button>
+
+                        <!-- Standard Row 3 -->
+                        <button onclick="handleAction('ans')" class="calc-btn bg-gray-700 hover:bg-gray-600 text-xs py-3 rounded text-gray-200 shadow-lg">Ans</button>
+                        <button onclick="handleAction('-')" class="calc-btn bg-cyan-700 hover:bg-cyan-600 text-xl font-bold py-3 rounded text-white shadow-lg">-</button>
+                        <button onclick="handleNumber('0')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">0</button>
+                        <button onclick="handleNumber('.')" class="calc-btn bg-gray-800 hover:bg-gray-700 text-xl font-bold py-3 rounded text-white shadow-lg border-b-2 border-gray-900">.</button>
+                        <button onclick="calculate()" class="calc-btn bg-cyan-500 hover:bg-cyan-400 text-xl font-bold py-3 rounded text-black shadow-lg col-span-1">=</button>
+                        
+                        <!-- Extra Operator -->
+                         <div class="hidden"></div> <!-- Spacer if needed -->
+                         <button onclick="handleAction('+')" class="calc-btn bg-cyan-700 hover:bg-cyan-600 text-xl font-bold py-3 rounded text-white shadow-lg col-start-2">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar / History -->
+            <div class="lg:col-span-5">
+                <div class="glass-panel rounded-2xl h-full p-6 flex flex-col">
+                    <h3 class="text-cyan-400 font-bold text-lg mb-4 border-b border-gray-700 pb-2 flex justify-between">
+                        <span><i class="fa-solid fa-clock-rotate-left mr-2"></i>Lịch sử tính toán</span>
+                        <button onclick="clearHistory()" class="text-xs text-red-400 hover:text-red-300">Xóa hết</button>
+                    </h3>
+                    <div id="history-list" class="flex-grow overflow-y-auto space-y-3 pr-2">
+                        <!-- History items will be injected here -->
+                        <div class="text-center text-gray-500 text-sm italic mt-10">Chưa có dữ liệu tính toán</div>
+                    </div>
+
+                    <!-- Info Card -->
+                    <div class="mt-6 bg-gray-800 bg-opacity-50 p-4 rounded-lg border border-gray-700">
+                        <h4 class="text-white font-bold text-sm mb-2">Phím tắt</h4>
+                        <ul class="text-xs text-gray-400 space-y-1">
+                            <li>• Enter: Kết quả (=)</li>
+                            <li>• Backspace: Xóa (DEL)</li>
+                            <li>• Escape: Xóa tất cả (AC)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 border-t border-gray-800 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>&copy; 2023 FX-1000 Professional Calculator App. All rights reserved.</p>
+        </div>
+    </footer>
+
+    
+  <script src="js/script.js"></script>
+</body>
+</html>
